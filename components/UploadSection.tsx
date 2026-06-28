@@ -1,4 +1,5 @@
 import React, { useCallback, useState } from 'react';
+import { useLanguage } from '../LanguageContext';
 
 interface UploadSectionProps {
   onImageSelected: (base64: string) => void;
@@ -7,6 +8,7 @@ interface UploadSectionProps {
 
 const UploadSection: React.FC<UploadSectionProps> = ({ onImageSelected, isProcessing }) => {
   const [preview, setPreview] = useState<string | null>(null);
+  const { t } = useLanguage();
 
   const handleFileChange = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -22,7 +24,7 @@ const UploadSection: React.FC<UploadSectionProps> = ({ onImageSelected, isProces
   }, [onImageSelected]);
 
   return (
-    <div className="max-w-xl mx-auto mb-12 px-4">
+    <div className="max-w-xl mx-auto mb-12 px-4" id="upload-section">
       <div className={`relative group border-2 border-dashed rounded-2xl transition-all duration-300 ${
         preview ? 'border-studio-gold/50 bg-studio-800/50' : 'border-gray-600 hover:border-gray-400 hover:bg-studio-800'
       }`}>
@@ -32,6 +34,7 @@ const UploadSection: React.FC<UploadSectionProps> = ({ onImageSelected, isProces
           onChange={handleFileChange}
           disabled={isProcessing}
           className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10 disabled:cursor-not-allowed"
+          id="upload-input"
         />
         
         <div className="p-10 flex flex-col items-center justify-center min-h-[300px] text-center">
@@ -43,7 +46,7 @@ const UploadSection: React.FC<UploadSectionProps> = ({ onImageSelected, isProces
                 className="max-h-full max-w-full rounded-lg shadow-2xl object-contain"
               />
               <div className="absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg">
-                <p className="text-white font-medium">Click to change photo</p>
+                <p className="text-white font-medium" id="upload-change-text">{t('clickToChange')}</p>
               </div>
             </div>
           ) : (
@@ -54,10 +57,9 @@ const UploadSection: React.FC<UploadSectionProps> = ({ onImageSelected, isProces
                   <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z" />
                 </svg>
               </div>
-              <h3 className="text-xl font-medium text-white mb-2">Upload your Portrait</h3>
-              <p className="text-gray-400 text-sm">
-                Drag and drop or click to browse.<br/>
-                For best results, use a clear, well-lit photo of your face.
+              <h3 className="text-xl font-medium text-white mb-2" id="upload-title">{t('uploadTitle')}</h3>
+              <p className="text-gray-400 text-sm whitespace-pre-line" id="upload-desc">
+                {t('uploadDesc')}
               </p>
             </>
           )}
@@ -66,7 +68,7 @@ const UploadSection: React.FC<UploadSectionProps> = ({ onImageSelected, isProces
       
       {preview && !isProcessing && (
         <div className="text-center mt-6">
-           <p className="text-studio-gold animate-pulse text-sm uppercase tracking-widest font-semibold">Ready to Generate</p>
+           <p className="text-studio-gold animate-pulse text-sm uppercase tracking-widest font-semibold" id="upload-ready-text">{t('readyToGenerate')}</p>
         </div>
       )}
     </div>

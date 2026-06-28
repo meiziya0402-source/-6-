@@ -5,9 +5,11 @@ import ResultCard from './components/ResultCard';
 import { PORTRAIT_STYLES } from './constants';
 import { GeneratedImage, GenerationMap, GenerationStatus, StyleConfig } from './types';
 import { generatePortrait } from './services/geminiService';
+import { LanguageProvider, useLanguage } from './LanguageContext';
 
-const App: React.FC = () => {
+const AppContent: React.FC = () => {
   const [sourceImage, setSourceImage] = useState<string | null>(null);
+  const { t } = useLanguage();
   
   // Initialize state map for all styles
   const [generations, setGenerations] = useState<GenerationMap>(() => {
@@ -90,9 +92,10 @@ const App: React.FC = () => {
              <button
                 onClick={handleStartGeneration}
                 className="group relative inline-flex items-center justify-center px-8 py-4 font-semibold text-white transition-all duration-200 bg-studio-gold font-serif text-lg rounded-full hover:bg-yellow-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-studio-gold ring-offset-studio-900"
+                id="generate-button"
              >
                <span className="mr-2">✨</span>
-               Generate 6 Portraits
+               {t('generateButton')}
                <span className="absolute -right-1 -top-1 flex h-3 w-3">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-yellow-100 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
@@ -114,9 +117,17 @@ const App: React.FC = () => {
       </main>
       
       <footer className="mt-20 py-8 text-center text-gray-600 text-sm border-t border-studio-800">
-        <p>© 2025 AI Portrait Studio. Created with Google Gemini Nano Banana.</p>
+        <p id="copyright-text">{t('copyright')}</p>
       </footer>
     </div>
+  );
+};
+
+const App: React.FC = () => {
+  return (
+    <LanguageProvider>
+      <AppContent />
+    </LanguageProvider>
   );
 };
 
